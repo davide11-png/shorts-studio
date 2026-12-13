@@ -1,0 +1,28 @@
+[voice]
+# Inglese: language = "en-US", voice = "en-US-AndrewNeural"
+# Italiano: language = "it-IT", voice = "it-IT-DiegoNeural"
+language = "en-US"
+voice = "en-US-AndrewNeural"
+rate = "+0%"
+pitch = "-8Hz"
+
+[visual]
+width = 1080
+height = 1920
+fps = 30
+background_color = "#0D0E11"
+panel_color = "#17181C"
+accent_color = "#B99A5B"
+text_color = "#E8F0F3"
+font = "Georgia"
+fallback_font = "DejaVu Serif"
+title = "THE MINDSET EDIT"
+footer = "DISCIPLINE / DAILY"
+background_opacity = 0.45
+final_silence = 0.5
+
+[music]
+volume = 0.12
+fade_seconds = 1.5
+duck_threshold = 0.03
+duck_ratio = 8.0
