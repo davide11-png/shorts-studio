@@ -26,3 +26,7 @@ volume = 0.12
 fade_seconds = 1.5
 duck_threshold = 0.03
 duck_ratio = 8.0
+
+[ui_explainer]
+min_duration_seconds = 40
+max_duration_seconds = 90

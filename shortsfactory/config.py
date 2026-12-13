@@ -44,10 +44,17 @@ class MusicConfig:
 
 
 @dataclass(frozen=True)
+class UiExplainerConfig:
+    min_duration_seconds: float
+    max_duration_seconds: float
+
+
+@dataclass(frozen=True)
 class FactoryConfig:
     voice: VoiceConfig
     visual: VisualConfig
     music: MusicConfig
+    ui_explainer: UiExplainerConfig
 
 
 def load_config(path: Path) -> FactoryConfig:
@@ -58,6 +65,7 @@ def load_config(path: Path) -> FactoryConfig:
         voice = VoiceConfig(**data["voice"])
         visual = VisualConfig(**data["visual"])
         music = MusicConfig(**data["music"])
+        ui_explainer = UiExplainerConfig(**data["ui_explainer"])
     except (OSError, KeyError, TypeError, ValueError) as error:
         raise ValueError(
             f"Configurazione non valida in '{path}': {error}. "
@@ -102,4 +110,18 @@ def load_config(path: Path) -> FactoryConfig:
             "music.duck_threshold deve essere positivo e music.duck_ratio "
             "almeno 1."
         )
-    return FactoryConfig(voice=voice, visual=visual, music=music)
+    if (
+        ui_explainer.min_duration_seconds <= 0
+        or ui_explainer.max_duration_seconds
+        < ui_explainer.min_duration_seconds
+    ):
+        raise ValueError(
+            "La durata massima UI Explainer deve essere maggiore o uguale "
+            "alla durata minima, entrambe positive."
+        )
+    return FactoryConfig(
+        voice=voice,
+        visual=visual,
+        music=music,
+        ui_explainer=ui_explainer,
+    )

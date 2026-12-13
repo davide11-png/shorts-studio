@@ -10,6 +10,7 @@ import warnings
 
 from shortsfactory.config import load_config
 from shortsfactory.scripts import load_scripts
+from shortsfactory.ui_explainer import load_scenes, prepare_video_assets
 from shortsfactory.subtitles import create_ass
 from shortsfactory.video import (
     check_ffmpeg,
@@ -43,11 +44,78 @@ def main() -> int:
         help="genera solo il copione numero N, contando da 1",
     )
     parser.add_argument(
+        "--style",
+        choices=("luxury", "ui-explainer"),
+        default="luxury",
+        help="stile del video (impostazione predefinita: luxury)",
+    )
+    parser.add_argument(
+        "--video",
+        metavar="ID",
+        help="ID del video UI Explainer, ad esempio 01",
+    )
+    parser.add_argument(
         "--dry-run",
         action="store_true",
         help="controlla configurazione e copioni senza creare video",
     )
     args = parser.parse_args()
+
+    if args.style == "ui-explainer":
+        if not args.video:
+            parser.error(
+                "Per lo stile ui-explainer devi indicare --video, "
+                "per esempio --video 01."
+            )
+        if args.only is not None:
+            parser.error(
+                "--only è per lo stile luxury; usa --video con "
+                "ui-explainer."
+            )
+        if not re.fullmatch(r"[A-Za-z0-9_-]+", args.video):
+            parser.error(
+                "L'ID video può contenere solo lettere, numeri, trattini "
+                "e underscore."
+            )
+        try:
+            config = load_config(PROJECT / "config.toml")
+            scenes_path = (
+                PROJECT / "remotion" / "public" / args.video / "scenes.json"
+            )
+            scenes = load_scenes(scenes_path)
+        except ValueError as error:
+            parser.error(str(error))
+
+        print(
+            f"Copione valido: {len(scenes)} capitoli. "
+            f"Voce: {config.voice.voice} ({config.voice.language})."
+        )
+        if args.dry_run:
+            print("Controllo completato: nessun audio o video generato.")
+            return 0
+        try:
+            timings = prepare_video_assets(
+                args.video,
+                PROJECT,
+                config.voice,
+                config.ui_explainer.min_duration_seconds,
+                config.ui_explainer.max_duration_seconds,
+            )
+        except (RuntimeError, ValueError) as error:
+            parser.error(str(error))
+        print(
+            "Voce e sincronizzazione parola-per-parola salvate in "
+            f"remotion/public/{args.video}/. "
+            f"Durata: {timings['duration']:.1f} secondi."
+        )
+        print(
+            "Fase 1 completata: il rendering Remotion verrà collegato "
+            "nelle fasi successive."
+        )
+        return 0
+
+    if args.video is not None:
+        parser.error("--video si usa soltanto con --style ui-explainer.")
 
     try:
         config = load_config(PROJECT / "config.toml")

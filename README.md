@@ -101,6 +101,30 @@ I video finiscono in `output/`, con nomi ordinati come
 `01_keep_the_promise.mp4`. Anche `python make_short.py` inoltra alla nuova
 fabbrica per mantenere compatibilità con il vecchio comando.
 
+### Nuovo stile Remotion: fase 1
+
+Lo stile `ui-explainer` è separato dal generatore `luxury`. Ogni video ha il
+suo file `remotion/public/<ID>/scenes.json`; le parole importanti si
+delimitano con asterischi, ad esempio `Start with *one habit*.` Il parser
+controlla titoli, narrazione, componenti e proprietà.
+
+Controlla il copione senza contattare il servizio vocale:
+
+```powershell
+python factory.py --style ui-explainer --video 01 --dry-run
+```
+
+Genera voce inglese e tempi reali parola-per-parola:
+
+```powershell
+python factory.py --style ui-explainer --video 01
+```
+
+Questa prima fase salva `voice.mp3` e `timings.json` accanto al copione.
+Il rendering finale da Remotion verrà collegato nelle fasi successive.
+Servono una connessione Internet e FFprobe; i file audio e i tempi generati
+sono locali e non vengono aggiunti a Git.
+
 ## Configurazione
 
 `config.toml` contiene lingua e nome della voce, velocità, tono, dimensioni

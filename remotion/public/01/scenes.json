@@ -1,0 +1,72 @@
+[
+  {
+    "title": "Start with one habit",
+    "narration": "Start with *one habit*. Choose one small action you can do every day, even when your energy is low.",
+    "component": "FolderTree",
+    "props": {
+      "root": "My routine",
+      "folders": ["Move", "Read", "Plan"]
+    }
+  },
+  {
+    "title": "Make it tiny",
+    "narration": "Make it tiny. A habit must be easy enough to start on a bad day, without needing extra motivation.",
+    "component": "Checklist",
+    "props": {
+      "items": ["One minute", "One page", "One sentence"],
+      "completed": [true, true, false]
+    }
+  },
+  {
+    "title": "Attach it to a routine",
+    "narration": "Attach it to a routine. Link the new habit to something you already do, so the next step feels automatic.",
+    "component": "CodeBox",
+    "props": {
+      "title": "habit.js",
+      "lines": [
+        "after(coffee)",
+        "do(oneTinyHabit)",
+        "repeat(everyDay)"
+      ],
+      "highlight": 1
+    }
+  },
+  {
+    "title": "Track it",
+    "narration": "Track it. A visible record turns progress into clear evidence, and helps you notice patterns without judging yourself.",
+    "component": "HubDiagram",
+    "props": {
+      "center": "Daily habit",
+      "items": ["Move", "Read", "Plan", "Rest", "Review"],
+      "progress": "3/5"
+    }
+  },
+  {
+    "title": "Don't break the chain",
+    "narration": "Do not break the chain. Protect your streak, but never punish yourself when life interrupts your plan.",
+    "component": "LayeredCards",
+    "props": {
+      "cards": ["Day 1", "Day 2", "Day 3"],
+      "accent": "Keep going"
+    }
+  },
+  {
+    "title": "Review weekly",
+    "narration": "Review weekly. Keep what works, change what does not, and continue with a plan that fits your real life.",
+    "component": "PolaroidBoard",
+    "props": {
+      "photos": ["Good", "Hard", "Next"],
+      "note": "Keep / Change / Continue"
+    }
+  },
+  {
+    "title": "Finished",
+    "narration": "You built a system. Follow for the next episode, keep your momentum, and make progress one small day at a time, letting consistency do the rest.",
+    "component": "ProfileCTA",
+    "props": {
+      "channelName": "Mindset Studio",
+      "buttonText": "Follow",
+      "nextEpisode": "The 5 minute reset"
+    }
+  }
+]
